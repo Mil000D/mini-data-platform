@@ -3,8 +3,6 @@ Spark Structured Streaming Processor
 
 Reads JSON messages from Kafka (Debezium CDC), performs transformations,
 and writes to MinIO in Delta Lake format.
-
-Follows KISS principle - minimal but complete implementation.
 """
 
 import os

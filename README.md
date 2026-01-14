@@ -2,20 +2,6 @@
 
 A Docker-based data platform that simulates a business process, captures database changes with CDC, streams through Kafka, processes in Spark, and stores in MinIO using Delta Lake format.
 
-## Architecture
-
-```
-┌─────────────┐    ┌────────────┐    ┌─────────┐    ┌───────────────┐    ┌─────────────────┐
-│   Python    │───▶│ PostgreSQL │───▶│Debezium │───▶│     Kafka     │───▶│ Spark Streaming │
-│  (CSV Load) │    │            │    │  (CDC)  │    │               │    │                 │
-└─────────────┘    └────────────┘    └─────────┘    └───────────────┘    └────────┬────────┘
-                                                                                   │
-                                                                                   ▼
-                                                                          ┌───────────────┐
-                                                                          │ MinIO (Delta) │
-                                                                          └───────────────┘
-```
-
 ## Components
 
 | Component | Description | Port |
@@ -105,7 +91,7 @@ docker compose exec kafka kafka-topics --list --bootstrap-server localhost:9092
 ### 4. Validate Messages with Consumer
 
 ```bash
-docker compose --profile validation up kafka-consumer
+docker compose --profile validation up --force-recreate kafka-consumer
 ```
 
 ### 5. Check Spark Streaming

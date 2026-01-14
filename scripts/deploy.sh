@@ -106,17 +106,15 @@ deploy() {
     
     # Check if connector already exists
     if curl -sf "http://localhost:8083/connectors/postgres-connector" > /dev/null 2>&1; then
-        log_warn "Connector already exists, updating..."
-        curl -sf -X PUT \
-            -H "Content-Type: application/json" \
-            --data @connectors/postgres-connector.json \
-            "http://localhost:8083/connectors/postgres-connector/config"
-    else
-        curl -sf -X POST \
-            -H "Content-Type: application/json" \
-            --data @connectors/postgres-connector.json \
-            "http://localhost:8083/connectors"
+        log_warn "Connector already exists, deleting and recreating..."
+        curl -sf -X DELETE "http://localhost:8083/connectors/postgres-connector"
+        sleep 5
     fi
+
+    curl -sf -X POST \
+        -H "Content-Type: application/json" \
+        --data @connectors/postgres-connector.json \
+        "http://localhost:8083/connectors"
     
     log_info "Connector registered successfully!"
     

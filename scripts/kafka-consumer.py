@@ -26,7 +26,7 @@ def create_consumer(bootstrap_servers: str, topics: list[str]) -> KafkaConsumer:
                 bootstrap_servers=bootstrap_servers,
                 auto_offset_reset="earliest",
                 enable_auto_commit=True,
-                group_id="validation-consumer",
+                group_id=f"validation-consumer-{int(time.time())}",
                 value_deserializer=lambda m: json.loads(m.decode("utf-8")) if m else None,
                 key_deserializer=lambda m: json.loads(m.decode("utf-8")) if m else None,
                 consumer_timeout_ms=30000,  # 30 second timeout

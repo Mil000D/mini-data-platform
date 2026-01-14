@@ -2,7 +2,6 @@
 PostgreSQL Data Ingestion Script
 
 Reads CSV files and dynamically creates tables and inserts data into PostgreSQL.
-Follows Single Responsibility Principle - each function has one purpose.
 """
 
 import csv
